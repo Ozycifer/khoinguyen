@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Trần Khôi Nguyên - Gia Sư Toán</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="favicon/profile.jpg">
+    <link rel="apple-touch-icon" href="favicon/profile.jpg">
+    <meta name="theme-color" content="#e67e22">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            transition: background-color 0.3s, color 0.3s;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            margin-top: 60px;
+        }
+
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #e67e22;
+        }
+
+        h1 {
+            font-size: 2em;
+            margin: 0;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #e67e22;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        section {
+            background: white;
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: background 0.3s;
+        }
+
+        ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #2c3e50;
+            color: white;
+            width: 100%;
+        }
+
+        .contact-info {
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        .contact-info a {
+            color: #e67e22;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .button-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #2c3e50;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .button-container.hidden {
+            transform: translateY(-100%);
+        }
+
+        .join-button, .donate-button {
+            display: inline-block;
+            padding: 10px 20px;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .join-button {
+            background-color: #e67e22;
+        }
+
+        .donate-button {
+            background-color: #27ae60;
+        }
+
+        .join-button:hover {
+            background-color: #d35400;
+        }
+
+        .donate-button:hover {
+            background-color: #219a52;
+        }
+
+        .toggle-button {
+            width: 50px;
+            height: 50px;
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            transition: background-color 0.3s;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .toggle-button:hover {
+            background-color: #d35400;
+        }
+
+        /* Dark mode styles */
+        body.dark-mode {
+            background-color: #333;
+            color: #f4f4f4;
+        }
+
+        body.dark-mode header, 
+        body.dark-mode footer {
+            background: #1a1a1a;
+        }
+
+        body.dark-mode section {
+            background: #444;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            header {
+                padding: 15px;
+            }
+
+            .profile-image {
+                width: 120px;
+                height: 120px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            h2 {
+                font-size: 1.3em;
+            }
+
+            main {
+                padding: 15px;
+            }
+
+            section {
+                padding: 15px;
+            }
+
+            .button-container {
+                padding: 8px 15px;
+                gap: 15px;
+            }
+
+            .join-button, .donate-button {
+                padding: 8px 16px;
+                font-size: 0.9em;
+            }
+
+            .toggle-button {
+                bottom: 70px;
+                right: 10px;
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .profile-image {
+                width: 100px;
+                height: 100px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            h2 {
+                font-size: 1.2em;
+            }
+
+            .contact-info {
+                font-size: 1em;
+            }
+
+            .button-container {
+                padding: 5px 10px;
+                gap: 10px;
+            }
+
+            .join-button, .donate-button {
+                padding: 6px 12px;
+                font-size: 0.8em;
+            }
+        }
+
+        /* Donate Button and Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow: auto;
+        }
+
+        .modal-content img {
+            max-width: 300px;
+            height: auto;
+            margin: 20px 0;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px 10px;
+        }
+
+        .close-button:hover {
+            color: #e67e22;
+        }
+
+        /* Dark mode styles for modal */
+        body.dark-mode .modal-content {
+            background-color: #444;
+            color: #f4f4f4;
+        }
+
+        @media screen and (max-width: 768px) {
+            .modal-content img {
+                max-width: 250px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .modal-content img {
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="button-container">
+    <a href="https://meet.google.com/dsk-oeyu-nyx" class="join-button">Vào lớp tại đây</a>
+    <button class="donate-button" onclick="openDonateModal()">Học Phí</button>
+</div>
+
+<header>
+    <div class="profile-container">
+        <img src="images/kn.jpg" alt="Nguyễn Trần Khôi Nguyên" class="profile-image">
+        <h1>Nguyễn Trần Khôi Nguyên</h1>
+    </div>
+    <p>Gia Sư Môn Toán</p>
+</header>
+
+<main>
+    <section>
+        <h2>Kinh Nghiệm</h2>
+        <p>Truyền đạt kiến thức cho học sinh cấp 3.</p>
+    </section>
+
+    <section>
+        <h2>Kỹ Năng</h2>
+        <ul>
+            <li>Giảng dạy môn Toán cho học sinh từ lớp 10 đến lớp 12.</li>
+            <li>Phương pháp dạy phù hợp với từng đối tượng học sinh.</li>
+            <li>Kinh nghiệm dạy tại nhiều cơ sở giáo dục.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Contact us</h2>
+        <p class="contact-info">Điện thoại: 0914730792</p>
+        <p class="contact-info">Email: nguyentrankhoinguyen2406@gmail.com</p>
+        <p class="contact-info">Phở bò: Khôi Nguyên</p>
+        <p class="contact-info">
+            Facebook: <a href="https://www.facebook.com/nguyen.garion.5" target="_blank">Khôi Nguyên</a>
+        </p>
+    </section>
+
+    <section>
+        <h2>Học Vấn</h2>
+        <p>Đại Học Kinh Tế-Luật (UEL) - Ngành Kinh Doanh</p>
+    </section>
+
+    <section>
+        <h2>Thành Tựu</h2>
+        <p>Có nhiều học sinh đạt thành tích cao trong môn Toán.</p>
+    </section>
+
+    <section>
+        <h2>Về bản thân tôi</h2>
+        <p>Tôi là người nhiệt huyết và yêu thích việc giảng dạy, mong muốn giúp học sinh phát triển và yêu thích môn Toán.</p>
+    </section>
+</main>
+
+<button id="toggleButton" class="toggle-button" title="Chuyển đổi chế độ sáng/tối">☀️</button>
+
+<footer>
+    <p>© 2025 Nguyễn Trần Khôi Nguyên | Được làm với cả tấm lòng</p>
+</footer>
+
+<div id="donateModal" class="modal">
+    <button class="close-button" onclick="closeDonateModal()">×</button>
+    <div class="modal-content">
+        <h2>Donate để ủng hộ</h2>
+        <p>Cảm ơn bạn đã ủng hộ!</p>
+        <img src="images/qr.jpg" alt="Mã QR Donate">
+        <p>Quét mã QR để chuyển khoản</p>
+    </div>
+</div>
+
+<script>
+    // Lấy trạng thái dark mode từ localStorage khi trang được tải
+    document.addEventListener('DOMContentLoaded', () => {
+        const isDarkMode = localStorage.getItem('darkMode') === 'true';
+        if (isDarkMode) {
+            document.body.classList.add('dark-mode');
+            document.getElementById('toggleButton').textContent = '🌙';
+        }
+    });
+
+    // Xử lý sự kiện click cho nút toggle
+    const toggleButton = document.getElementById('toggleButton');
+    toggleButton.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        const isDarkMode = document.body.classList.contains('dark-mode');
+        toggleButton.textContent = isDarkMode ? '🌙' : '☀️';
+        // Lưu trạng thái vào localStorage
+        localStorage.setItem('darkMode', isDarkMode);
+    });
+
+    // Donate Modal Functions
+    function openDonateModal() {
+        document.getElementById('donateModal').style.display = 'flex';
+    }
+
+    function closeDonateModal() {
+        document.getElementById('donateModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        const modal = document.getElementById('donateModal');
+        if (event.target == modal) {
+            modal.style.display = 'none';
+        }
+    }
+
+    // Scroll behavior for buttons
+    let lastScrollTop = 0;
+    const buttonContainer = document.querySelector('.button-container');
+    const scrollThreshold = 100; // Adjust this value to control when buttons hide
+
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        
+        if (scrollTop > scrollThreshold) {
+            buttonContainer.classList.add('hidden');
+        } else {
+            buttonContainer.classList.remove('hidden');
+        }
+        
+        lastScrollTop = scrollTop;
+    });
+</script>
+
+</body>
+</html>
