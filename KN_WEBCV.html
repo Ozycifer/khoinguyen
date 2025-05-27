@@ -10,113 +10,109 @@
     <link rel="apple-touch-icon" href="favicon/profile.jpg">
     <meta name="theme-color" content="#e67e22">
     
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
     <style>
+        :root {
+            /* Light Mode Colors */
+            --primary-color: #2c5282; /* Deep professional blue */
+            --secondary-color: #1a365d; /* Dark navy blue */
+            --accent-color: #4299e1; /* Bright blue */
+            --text-color: #2d3748; /* Dark gray for text */
+            --light-text: #ffffff;
+            --background: #f7fafc; /* Very light blue-gray */
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --border-color: #e2e8f0;
+            --hover-color: #3182ce;
+            --success-color: #38a169; /* Green for success states */
+            --gradient-start: #2c5282;
+            --gradient-end: #4299e1;
+        }
+
+        /* Dark Mode Colors */
+        body.dark-mode {
+            --text-color: #e2e8f0;
+            --background: #1a202c;
+            --card-bg: #2d3748;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --border-color: #4a5568;
+            --hover-color: #63b3ed;
+            --gradient-start: #1a365d;
+            --gradient-end: #2c5282;
+        }
+
+        /* Improve dark mode text contrast */
+        body.dark-mode section {
+            background: #2d3748;
+            border-color: #4a5568;
+        }
+
+        body.dark-mode section h2 {
+            color: #90cdf4;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-mode section h2::after {
+            background: #90cdf4;
+        }
+
+        body.dark-mode section p,
+        body.dark-mode section li {
+            color: #e2e8f0;
+        }
+
+        body.dark-mode li::before {
+            color: #90cdf4;
+        }
+
+        body.dark-mode .contact-info {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        body.dark-mode .contact-info a {
+            color: #90cdf4;
+        }
+
+        body.dark-mode .contact-info a:hover {
+            color: #63b3ed;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
 
         body {
-            font-family: 'Arial', sans-serif;
+            font-family: 'Roboto', sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #f4f4f4;
-            color: #333;
-            transition: background-color 0.3s, color 0.3s;
+            background-color: var(--background);
+            color: var(--text-color);
+            transition: var(--transition);
             line-height: 1.6;
-        }
-
-        header {
-            background: #2c3e50;
-            color: white;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-            margin-top: 60px;
-        }
-
-        .profile-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .profile-image {
-            width: 150px;
-            height: 150px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 3px solid #e67e22;
-        }
-
-        h1 {
-            font-size: 2em;
-            margin: 0;
-        }
-
-        h2 {
-            font-size: 1.5em;
-            margin-bottom: 15px;
-            color: #e67e22;
-        }
-
-        main {
-            padding: 20px;
-            max-width: 800px;
-            margin: auto;
-        }
-
-        section {
-            background: white;
-            margin-bottom: 20px;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            transition: background 0.3s;
-        }
-
-        ul {
-            list-style-type: disc;
-            padding-left: 20px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 15px;
-            background: #2c3e50;
-            color: white;
-            width: 100%;
-        }
-
-        .contact-info {
-            font-size: 1.1em;
-            margin-top: 10px;
-        }
-
-        .contact-info a {
-            color: #e67e22;
-            text-decoration: none;
-        }
-
-        .contact-info a:hover {
-            text-decoration: underline;
+            /* No padding-top needed */
         }
 
         .button-container {
             position: absolute;
             top: 0;
-            left: 0;
             right: 0;
-            background: #2c3e50;
-            padding: 10px 20px;
+            left: 0;
+            background: transparent;
+            padding: 8px 20px;
             display: flex;
-            justify-content: center;
-            gap: 20px;
-            z-index: 1000;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-            transition: transform 0.3s ease;
+            justify-content: flex-end;
+            gap: 12px;
+            z-index: 2;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 36px;
+            box-sizing: border-box;
         }
 
         .button-container.hidden {
@@ -124,144 +120,265 @@
         }
 
         .join-button, .donate-button {
-            display: inline-block;
-            padding: 10px 20px;
-            color: white;
+            min-height: 36px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            white-space: nowrap;
+            color: var(--light-text);
             text-decoration: none;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-            font-weight: bold;
+            transition: all 0.3s ease;
             border: none;
             cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
         }
 
         .join-button {
-            background-color: #e67e22;
-        }
-
-        .donate-button {
-            background-color: #27ae60;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border: 1px solid var(--primary-color);
         }
 
         .join-button:hover {
-            background-color: #d35400;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+        }
+
+        .join-button:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .join-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .join-button:hover::after {
+            opacity: 1;
+        }
+
+        .donate-button {
+            background: linear-gradient(135deg, var(--success-color), #2f855a);
+            border: 1px solid var(--success-color);
         }
 
         .donate-button:hover {
-            background-color: #219a52;
+            background-color: #2f855a;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: var(--light-text);
+            padding: 40px 20px 20px 20px;
+            text-align: center;
+            margin: 0;
+            position: relative;
+            overflow: hidden;
+            min-height: 120px;
+            z-index: 0;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .profile-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin: 0;
+            padding-top: 36px;
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--primary-color);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+            line-height: 1.3;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+            transform: translateX(-50%);
+        }
+
+        main {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        section {
+            background: var(--card-bg);
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        section h2 {
+            text-align: left;
+            margin-left: 0;
+            margin-right: auto;
+        }
+
+        section h2::after {
+            left: 0;
+            transform: none;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        section + section {
+            margin-top: 2rem;
+        }
+
+        ul {
+            text-align: left;
+            margin: 1rem 0;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            line-height: 1.5;
+            position: relative;
+            list-style: none;
+        }
+
+        li::before {
+            content: '•';
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            font-size: 1.5em;
+        }
+
+        .contact-info {
+            text-align: left;
+            justify-content: flex-start;
+            margin: 1rem 0;
+            padding: 0.75rem;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.02);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-color);
+        }
+
+        .contact-info a {
+            margin: 0;
+            padding: 0.5rem 0;
+            display: inline-block;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .contact-info a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .contact-info a:hover::after {
+            width: 100%;
         }
 
         .toggle-button {
-            width: 50px;
-            height: 50px;
-            background-color: #e67e22;
-            color: white;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: var(--light-text);
             border: none;
             border-radius: 50%;
             font-size: 24px;
             position: fixed;
-            bottom: 90px;
-            right: 20px;
-            transition: background-color 0.3s;
+            bottom: 30px;
+            right: 30px;
+            transition: var(--transition);
             cursor: pointer;
+            box-shadow: var(--shadow);
             z-index: 1000;
         }
 
         .toggle-button:hover {
-            background-color: #d35400;
+            background-color: var(--hover-color);
         }
 
-        /* Dark mode styles */
-        body.dark-mode {
-            background-color: #333;
-            color: #f4f4f4;
-        }
-
-        body.dark-mode header, 
-        body.dark-mode footer {
-            background: #1a1a1a;
-        }
-
-        body.dark-mode section {
-            background: #444;
-        }
-
-        /* Responsive Design */
-        @media screen and (max-width: 768px) {
-            header {
-                padding: 15px;
-            }
-
-            .profile-image {
-                width: 120px;
-                height: 120px;
-            }
-
-            h1 {
-                font-size: 1.8em;
-            }
-
-            h2 {
-                font-size: 1.3em;
-            }
-
-            main {
-                padding: 15px;
-            }
-
-            section {
-                padding: 15px;
-            }
-
-            .button-container {
-                padding: 8px 15px;
-                gap: 15px;
-            }
-
-            .join-button, .donate-button {
-                padding: 8px 16px;
-                font-size: 0.9em;
-            }
-
-            .toggle-button {
-                bottom: 70px;
-                right: 10px;
-                width: 40px;
-                height: 40px;
-                font-size: 20px;
-            }
-        }
-
-        @media screen and (max-width: 480px) {
-            .profile-image {
-                width: 100px;
-                height: 100px;
-            }
-
-            h1 {
-                font-size: 1.5em;
-            }
-
-            h2 {
-                font-size: 1.2em;
-            }
-
-            .contact-info {
-                font-size: 1em;
-            }
-
-            .button-container {
-                padding: 5px 10px;
-                gap: 10px;
-            }
-
-            .join-button, .donate-button {
-                padding: 6px 12px;
-                font-size: 0.8em;
-            }
-        }
-
-        /* Donate Button and Modal Styles */
+        /* Modal Styles */
         .modal {
             display: none;
             position: fixed;
@@ -269,71 +386,455 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
+            background-color: rgba(0, 0, 0, 0.8);
             z-index: 2000;
             justify-content: center;
             align-items: center;
+            backdrop-filter: blur(5px);
         }
 
         .modal-content {
-            background-color: white;
-            padding: 20px;
-            border-radius: 10px;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
             text-align: center;
             max-width: 90%;
             max-height: 90vh;
             overflow: auto;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            color: var(--text-color);
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px 10px;
+            transition: var(--transition);
+        }
+
+        .close-button:hover {
+            color: var(--primary-color);
         }
 
         .modal-content img {
             max-width: 300px;
             height: auto;
             margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
         }
 
-        .close-button {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            font-size: 24px;
-            color: white;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 5px 10px;
-        }
-
-        .close-button:hover {
-            color: #e67e22;
-        }
-
-        /* Dark mode styles for modal */
+        /* Dark Mode Styles */
         body.dark-mode .modal-content {
-            background-color: #444;
-            color: #f4f4f4;
+            background-color: var(--card-bg);
+            color: var(--text-color);
         }
 
+        /* Mobile Optimizations */
         @media screen and (max-width: 768px) {
-            .modal-content img {
-                max-width: 250px;
+            body {
+                font-size: 15px;
+            }
+            .button-container {
+                height: 32px;
+                padding: 6px 15px;
+            }
+            .profile-container {
+                padding-top: 32px;
+            }
+            .join-button, .donate-button {
+                min-height: 32px;
+                padding: 6px 12px;
+                font-size: 0.85rem;
+            }
+
+            .profile-image {
+                width: 120px;
+                height: 120px;
+                margin-bottom: 1rem;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            h2 {
+                font-size: 1.35rem;
+            }
+
+            section {
+                margin-bottom: 1.5rem;
+                padding: 1.25rem;
+            }
+
+            .contact-info {
+                margin: 0.75rem 0;
+                padding: 0.5rem;
             }
         }
 
         @media screen and (max-width: 480px) {
-            .modal-content img {
-                max-width: 200px;
+            .button-container {
+                height: 30px;
+                padding: 6px 10px;
             }
+            .profile-container {
+                padding-top: 30px;
+            }
+            header {
+                padding: 1.5rem 1rem;
+            }
+
+            .profile-image {
+                width: 100px;
+                height: 100px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+            }
+
+            section {
+                margin-bottom: 1.25rem;
+                padding: 1rem;
+            }
+
+            /* Improved touch targets for mobile */
+            .contact-info a,
+            .toggle-button,
+            .close-button {
+                min-height: 44px;
+                min-width: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            /* Improved list readability */
+            li {
+                padding-left: 1.25rem;
+                margin-bottom: 0.5rem;
+            }
+
+            /* Add swipe gestures for better navigation */
+            .button-container {
+                touch-action: pan-y pinch-zoom;
+            }
+
+            /* Improve modal for mobile */
+            .modal-content {
+                width: 95%;
+                max-height: 85vh;
+                margin: 20px;
+                padding: 1.25rem;
+            }
+
+            .modal-content img {
+                max-width: 100%;
+                height: auto;
+            }
+        }
+
+        /* Add smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Improve focus states for accessibility */
+        a:focus,
+        button:focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        /* Add loading state for buttons */
+        .join-button:active,
+        .donate-button:active {
+            transform: scale(0.98);
+        }
+
+        /* Add pull-to-refresh visual feedback */
+        @media (hover: none) {
+            .button-container {
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+
+        /* Hall of Fame Styles */
+        .hall-of-fame {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            padding: 40px 20px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hall-of-fame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .hall-of-fame h2 {
+            text-align: center;
+            color: #fff;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hall-of-fame h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .achievement-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .achievement-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .achievement-card:hover::before {
+            opacity: 1;
+        }
+
+        .achievement-icon {
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .student-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .achievement-card:hover .student-image {
+            transform: scale(1.1);
+        }
+
+        .student-details {
+            flex: 1;
+        }
+
+        .student-details h4 {
+            margin: 0;
+            font-size: 1.2em;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .student-details p {
+            margin: 5px 0;
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .achievement-description {
+            font-style: italic;
+            color: #ffd700 !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Dark mode styles for Hall of Fame */
+        body.dark-mode .hall-of-fame {
+            background: linear-gradient(135deg, #1a1a1a, #2c3e50);
+        }
+
+        body.dark-mode .achievement-card {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Responsive Design for Hall of Fame */
+        @media screen and (max-width: 768px) {
+            .achievement-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .hall-of-fame h2 {
+                font-size: 2em;
+                margin-bottom: 30px;
+            }
+
+            .student-info {
+                flex-direction: column;
+                text-align: center;
+                padding: 10px;
+            }
+
+            .student-image {
+                width: 100px;
+                height: 100px;
+            }
+
+            .achievement-card {
+                padding: 20px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .hall-of-fame {
+                padding: 30px 15px;
+            }
+
+            .hall-of-fame h2 {
+                font-size: 1.8em;
+                margin-bottom: 25px;
+            }
+
+            .achievement-icon {
+                font-size: 2.5em;
+            }
+
+            .student-image {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+        /* Make sure header is behind the button-container */
+        header {
+            z-index: 0;
+        }
+
+        .button-container {
+            z-index: 2;
+        }
+
+        section p,
+        section li,
+        .contact-info {
+            font-size: 1.12em;
+            line-height: 1.7;
+        }
+
+        @media screen and (max-width: 768px) {
+            section p,
+            section li,
+            .contact-info {
+                font-size: 1.08em;
+            }
+        }
+        @media screen and (max-width: 480px) {
+            section p,
+            section li,
+            .contact-info {
+                font-size: 1.05em;
+            }
+        }
+
+        /* Footer Styles */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: var(--text-color);
+            font-size: 1.1em;
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer p {
+            margin: 0;
+            line-height: 1.6;
         }
     </style>
 </head>
 <body>
 
-<div class="button-container">
-    <a href="https://meet.google.com/dsk-oeyu-nyx" class="join-button">Vào lớp tại đây</a>
-    <button class="donate-button" onclick="openDonateModal()">Học Phí</button>
-</div>
-
 <header>
+    <div class="button-container">
+        <a href="https://meet.google.com/dsk-oeyu-nyx" class="join-button">Vào lớp tại đây</a>
+        <button class="donate-button" onclick="openDonateModal()">Học Phí</button>
+    </div>
     <div class="profile-container">
         <img src="images/kn.jpg" alt="Nguyễn Trần Khôi Nguyên" class="profile-image">
         <h1>Nguyễn Trần Khôi Nguyên</h1>
@@ -344,18 +845,36 @@
 <main>
     <section>
         <h2>Kinh Nghiệm</h2>
-        <p>Truyền đạt kiến thức cho học sinh cấp 3.</p>
+        <li>Gia sư Toán trực tuyến cho học sinh THPT (2 năm).</li>
+        <p>  &emsp; &emsp;•  Thời gian: Từ năm học lớp 11 đến nay</p>
+        <p>  &emsp; &emsp;•  Trách nhiệm: Dạy toán cho học sinh lớp 10,11,12 tập trung vào các em học sinh có năng lực trung bình.</p>
+        <li>Gia sư Toán lớp 5 (5+ năm).</li>
+        <p>  &emsp; &emsp;•   Được định hướng và hỗ trợ bởi mẹ là giáo viên tiểu học.</p>
+        <li>Đã từng đứng trợ giảng tại" Lớp Toán, Lý NQĐ ".</li>
+    </section>
+
+    <section>
+        <h2>Học Vấn</h2>
+        <p>Đại Học Kinh Tế-Luật (UEL) - Ngành Luật Kinh Doanh</p>
+    </section>
+
+    <section>
+        <h2>Thành Tựu</h2>
+        <li>Giải nhất môn Tin cấp thành phố.</li>
+        <li>Giải ba môn Tin cấp tỉnh.</li>
+        <li>Giải tư khoa học kỹ thuật cấp tỉnh lĩnh vực vi sinh.</li>
+        <li>Giấy chứng nhận Stem từ viện đổi mới, sáng tạo từ UEH.</li>
     </section>
 
     <section>
         <h2>Kỹ Năng</h2>
         <ul>
-            <li>Giảng dạy môn Toán cho học sinh từ lớp 10 đến lớp 12.</li>
-            <li>Phương pháp dạy phù hợp với từng đối tượng học sinh.</li>
-            <li>Kinh nghiệm dạy tại nhiều cơ sở giáo dục.</li>
+            <li>Xử lý vấn đề tốt.</li>
+            <li>Truyền đạt dễ hiểu ,sâu vào bản chất vấn đề.</li>
+            <li>Phương pháp dạy học nâng cao tư duy học sinh.</li>
+            <li>Truyền đạt thêm tư duy bấm máy tính Casio 580.</li>
         </ul>
     </section>
-
     <section>
         <h2>Contact us</h2>
         <p class="contact-info">Điện thoại: 0914730792</p>
@@ -367,18 +886,52 @@
     </section>
 
     <section>
-        <h2>Học Vấn</h2>
-        <p>Đại Học Kinh Tế-Luật (UEL) - Ngành Kinh Doanh</p>
-    </section>
-
-    <section>
-        <h2>Thành Tựu</h2>
-        <p>Có nhiều học sinh đạt thành tích cao trong môn Toán.</p>
-    </section>
-
-    <section>
         <h2>Về bản thân tôi</h2>
         <p>Tôi là người nhiệt huyết và yêu thích việc giảng dạy, mong muốn giúp học sinh phát triển và yêu thích môn Toán.</p>
+    </section>
+
+    <section class="hall-of-fame">
+        <h2>Vinh Danh Học Sinh</h2>
+        <div class="achievement-container">
+            <div class="achievement-card">
+                <div class="achievement-icon">🏆</div>
+                <h3>Học Sinh Xuất Sắc</h3>
+                <div class="student-info">
+                    <img src="images/student1.jpg" alt="Học sinh xuất sắc" class="student-image">
+                    <div class="student-details">
+                        <h4>Nguyễn Văn A</h4>
+                        <p>Lớp 12 - Điểm số: 9.5/10</p>
+                        <p class="achievement-description">Đạt giải Nhất kỳ thi học sinh giỏi cấp thành phố</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achievement-card">
+                <div class="achievement-icon">⭐</div>
+                <h3>Tiến Bộ Vượt Bậc</h3>
+                <div class="student-info">
+                    <img src="images/student2.jpg" alt="Học sinh tiến bộ" class="student-image">
+                    <div class="student-details">
+                        <h4>Trần Thị B</h4>
+                        <p>Lớp 11 - Điểm số: 8.5/10</p>
+                        <p class="achievement-description">Cải thiện điểm số từ 5.0 lên 8.5 trong 3 tháng</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achievement-card">
+                <div class="achievement-icon">🎯</div>
+                <h3>Nỗ Lực Không Ngừng</h3>
+                <div class="student-info">
+                    <img src="images/student3.jpg" alt="Học sinh nỗ lực" class="student-image">
+                    <div class="student-details">
+                        <h4>Lê Văn C</h4>
+                        <p>Lớp 10 - Điểm số: 9.0/10</p>
+                        <p class="achievement-description">Đạt điểm cao nhất trong kỳ thi giữa kỳ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 </main>
 
