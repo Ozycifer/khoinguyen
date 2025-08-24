@@ -562,6 +562,16 @@
             scroll-behavior: smooth;
         }
 
+        /* Optimize touch interactions for mobile */
+        .achievement-card {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .student-image {
+            touch-action: manipulation;
+        }
+
         /* Improve focus states for accessibility */
         a:focus,
         button:focus {
@@ -584,12 +594,12 @@
 
         /* Hall of Fame Styles */
         .hall-of-fame {
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
             color: white;
-            padding: 40px 20px;
-            border-radius: 15px;
-            margin: 30px 0;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            padding: 50px 20px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 20px 40px rgba(44, 82, 130, 0.3);
             position: relative;
             overflow: hidden;
             text-align: center;
@@ -602,44 +612,54 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-            opacity: 0.1;
+            background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
             z-index: 1;
         }
 
         .hall-of-fame h2 {
             text-align: center;
             color: #fff;
-            font-size: 2.5em;
-            margin-bottom: 40px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-size: 2.8em;
+            margin-bottom: 50px;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
             position: relative;
             z-index: 2;
+            font-weight: 700;
+            letter-spacing: 1px;
         }
 
         .hall-of-fame h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
             left: 50%;
             transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), #90cdf4);
+            border-radius: 2px;
         }
 
         .achievement-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
             padding: 20px;
             position: relative;
             z-index: 2;
         }
 
         .achievement-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            padding: 25px;
-            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             border: 1px solid rgba(255, 255, 255, 0.2);
             position: relative;
             overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
         }
 
         .achievement-card::before {
@@ -649,14 +669,33 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.4s ease;
         }
 
         .achievement-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Disable hover effects on mobile for better performance */
+        @media (hover: none) and (pointer: coarse) {
+            .achievement-card:hover {
+                transform: none;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            }
+            
+            .achievement-card:hover::before {
+                opacity: 0;
+            }
+            
+            .achievement-card:hover .student-image {
+                transform: none;
+                border-color: rgba(255, 255, 255, 0.4);
+                box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            }
         }
 
         .achievement-card:hover::before {
@@ -664,35 +703,39 @@
         }
 
         .achievement-icon {
-            font-size: 3em;
+            font-size: 4em;
             text-align: center;
-            margin-bottom: 20px;
-            animation: float 3s ease-in-out infinite;
-            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
+            text-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
         }
 
         .student-info {
             display: flex;
             align-items: center;
-            gap: 20px;
-            margin-top: 20px;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 15px;
-            border-radius: 10px;
+            gap: 25px;
+            margin-top: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
         }
 
         .student-image {
-            width: 80px;
-            height: 80px;
+            width: 90px;
+            height: 90px;
             border-radius: 50%;
             object-fit: cover;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            transition: transform 0.3s ease;
+            border: 4px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
         }
 
         .achievement-card:hover .student-image {
-            transform: scale(1.1);
+            transform: scale(1.15);
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.4);
         }
 
         .student-details {
@@ -700,84 +743,179 @@
         }
 
         .student-details h4 {
-            margin: 0;
-            font-size: 1.2em;
+            margin: 0 0 8px 0;
+            font-size: 1.4em;
             color: #fff;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            font-weight: 600;
+            letter-spacing: 0.5px;
         }
 
         .student-details p {
-            margin: 5px 0;
-            font-size: 0.9em;
-            color: rgba(255, 255, 255, 0.9);
+            margin: 6px 0;
+            font-size: 1em;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.4;
         }
 
         .achievement-description {
             font-style: italic;
             color: #ffd700 !important;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            font-weight: 600;
+            font-size: 1.05em;
         }
 
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-            100% { transform: translateY(0px); }
-        }
+
 
         /* Dark mode styles for Hall of Fame */
         body.dark-mode .hall-of-fame {
-            background: linear-gradient(135deg, #1a1a1a, #2c3e50);
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            box-shadow: 0 20px 40px rgba(26, 54, 93, 0.4);
         }
 
         body.dark-mode .achievement-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        body.dark-mode .student-info {
             background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
         }
 
         /* Responsive Design for Hall of Fame */
         @media screen and (max-width: 768px) {
-            .achievement-container {
-                grid-template-columns: 1fr;
-                gap: 20px;
+            .hall-of-fame {
+                padding: 40px 15px;
+                margin: 30px 0;
+                border-radius: 15px;
             }
 
             .hall-of-fame h2 {
-                font-size: 2em;
-                margin-bottom: 30px;
+                font-size: 2.2em;
+                margin-bottom: 35px;
+                letter-spacing: 0.5px;
+            }
+
+            .achievement-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding: 10px;
+            }
+
+            .achievement-card {
+                padding: 25px 20px;
+                border-radius: 15px;
             }
 
             .student-info {
                 flex-direction: column;
                 text-align: center;
-                padding: 10px;
+                padding: 20px 15px;
+                gap: 20px;
+                border-radius: 12px;
             }
 
             .student-image {
-                width: 100px;
-                height: 100px;
+                width: 110px;
+                height: 110px;
+                border-width: 3px;
             }
 
-            .achievement-card {
-                padding: 20px;
+            .student-details h4 {
+                font-size: 1.3em;
+                margin-bottom: 10px;
+            }
+
+            .student-details p {
+                font-size: 0.95em;
+                margin: 8px 0;
+            }
+
+            .achievement-description {
+                font-size: 1em;
+                margin-top: 8px;
             }
         }
 
         @media screen and (max-width: 480px) {
             .hall-of-fame {
-                padding: 30px 15px;
+                padding: 30px 12px;
+                margin: 25px 0;
             }
 
             .hall-of-fame h2 {
-                font-size: 1.8em;
+                font-size: 1.9em;
+                margin-bottom: 30px;
+            }
+
+            .achievement-container {
+                gap: 20px;
+                padding: 5px;
+            }
+
+            .achievement-card {
+                padding: 20px 15px;
+                border-radius: 12px;
+            }
+
+            .student-info {
+                padding: 15px 12px;
+                gap: 15px;
+            }
+
+            .student-image {
+                width: 90px;
+                height: 90px;
+                border-width: 2px;
+            }
+
+            .student-details h4 {
+                font-size: 1.2em;
+                margin-bottom: 8px;
+            }
+
+            .student-details p {
+                font-size: 0.9em;
+                margin: 6px 0;
+            }
+
+            .achievement-description {
+                font-size: 0.95em;
+            }
+        }
+
+        @media screen and (max-width: 360px) {
+            .hall-of-fame {
+                padding: 25px 10px;
+            }
+
+            .hall-of-fame h2 {
+                font-size: 1.7em;
                 margin-bottom: 25px;
             }
 
-            .achievement-icon {
-                font-size: 2.5em;
+            .achievement-card {
+                padding: 18px 12px;
+            }
+
+            .student-info {
+                padding: 12px 10px;
+                gap: 12px;
             }
 
             .student-image {
                 width: 80px;
                 height: 80px;
+            }
+
+            .student-details h4 {
+                font-size: 1.1em;
+            }
+
+            .student-details p {
+                font-size: 0.85em;
             }
         }
 
@@ -894,40 +1032,34 @@
         <h2>Vinh Danh Học Sinh</h2>
         <div class="achievement-container">
             <div class="achievement-card">
-                <div class="achievement-icon">🏆</div>
-                <h3>Học Sinh Xuất Sắc</h3>
                 <div class="student-info">
-                    <img src="images/student1.jpg" alt="Học sinh xuất sắc" class="student-image">
+                    <img src="images/sv1.jpg" alt="Nguyễn Thị Thùy Trang" class="student-image">
                     <div class="student-details">
-                        <h4>Nguyễn Văn A</h4>
-                        <p>Lớp 12 - Điểm số: 9.5/10</p>
-                        <p class="achievement-description">Đạt giải Nhất kỳ thi học sinh giỏi cấp thành phố</p>
+                        <h4>Nguyễn Thị Thùy Trang</h4>
+                        <p>Đậu Học viện Tài chính (AOF)</p>
+                        <p class="achievement-description">Điểm thi: 25/30 điểm</p>
                     </div>
                 </div>
             </div>
 
             <div class="achievement-card">
-                <div class="achievement-icon">⭐</div>
-                <h3>Tiến Bộ Vượt Bậc</h3>
                 <div class="student-info">
-                    <img src="images/student2.jpg" alt="Học sinh tiến bộ" class="student-image">
+                    <img src="images/sv2.jpg" alt="Phạm Lê Ngọc Trâm" class="student-image">
                     <div class="student-details">
-                        <h4>Trần Thị B</h4>
-                        <p>Lớp 11 - Điểm số: 8.5/10</p>
-                        <p class="achievement-description">Cải thiện điểm số từ 5.0 lên 8.5 trong 3 tháng</p>
+                        <h4>Phạm Lê Ngọc Trâm</h4>
+                        <p>Đậu Đại học Thương mại (TMU)</p>
+                        <p class="achievement-description">Điểm thi: 25.6/30 điểm</p>
                     </div>
                 </div>
             </div>
 
             <div class="achievement-card">
-                <div class="achievement-icon">🎯</div>
-                <h3>Nỗ Lực Không Ngừng</h3>
                 <div class="student-info">
-                    <img src="images/student3.jpg" alt="Học sinh nỗ lực" class="student-image">
+                    <img src="images/sv3.jpg" alt="Hồ Ngọc Phương Linh" class="student-image">
                     <div class="student-details">
-                        <h4>Lê Văn C</h4>
-                        <p>Lớp 10 - Điểm số: 9.0/10</p>
-                        <p class="achievement-description">Đạt điểm cao nhất trong kỳ thi giữa kỳ</p>
+                        <h4>Hồ Ngọc Phương Linh</h4>
+                        <p>Đậu Đại học Ngoại thương (FTU)</p>
+                        <p class="achievement-description">Điểm thi: 28.59 điểm (thang điểm FTU)</p>
                     </div>
                 </div>
             </div>
